@@ -14,13 +14,18 @@ export const router = createRouter({
             component: () => import('../cases/application/ApplicationPage.vue'),
         },
         {
-            path: '/:pathMatch(.*)*',
-            redirect: '/',
-        },
-        {
             path: '/cases/orders',
             name: 'orders',
             component: () => import('../cases/orders/OrdersPage.vue'),
+        },
+        {
+            path: '/cases/catalog',
+            name: 'catalog',
+            component: () => import('../cases/catalog/CatalogPage.vue'),
+        },
+        {
+            path: '/:pathMatch(.*)*',
+            redirect: '/',
         },
     ],
 })

@@ -4,7 +4,7 @@
       <p class="home__eyebrow">Портфолио верстальщика</p>
       <h1>Интерфейсные задачи</h1>
       <p class="home__intro">
-        Отдельные кейсы с работающими интерфейсами. Начинаем с многошаговой формы.
+        Отдельные кейсы с работающими интерфейсами.
       </p>
 
       <ul class="home__cases">
@@ -31,6 +31,20 @@
       <strong>Таблица заказов</strong>
       <span class="home__case-description">
         Работа с заказами: поиск, фильтры, сортировка и массовые действия.
+      </span>
+    </span>
+            <span aria-hidden="true">↗</span>
+          </RouterLink>
+        </li>
+        <li>
+          <RouterLink
+              class="home__case-link"
+              :to="{ name: 'catalog' }"
+          >
+    <span>
+      <strong>Каталог товаров</strong>
+      <span class="home__case-description">
+        Сетка товаров, фильтры, сортировка и добавление в корзину.
       </span>
     </span>
             <span aria-hidden="true">↗</span>
