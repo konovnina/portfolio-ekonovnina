@@ -22,6 +22,20 @@
             <span aria-hidden="true">↗</span>
           </RouterLink>
         </li>
+        <li>
+          <RouterLink
+              class="home__case-link"
+              :to="{ name: 'orders' }"
+          >
+    <span>
+      <strong>Таблица заказов</strong>
+      <span class="home__case-description">
+        Работа с заказами: поиск, фильтры, сортировка и массовые действия.
+      </span>
+    </span>
+            <span aria-hidden="true">↗</span>
+          </RouterLink>
+        </li>
       </ul>
     </div>
   </main>
@@ -67,6 +81,8 @@ h1 {
   margin: 0;
   padding: 0;
   list-style: none;
+  display: grid;
+  gap: 16px;
 }
 
 .home__case-link {

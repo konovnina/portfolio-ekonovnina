@@ -17,5 +17,10 @@ export const router = createRouter({
             path: '/:pathMatch(.*)*',
             redirect: '/',
         },
+        {
+            path: '/cases/orders',
+            name: 'orders',
+            component: () => import('../cases/orders/OrdersPage.vue'),
+        },
     ],
 })
