@@ -1,5 +1,6 @@
 <script setup>
 import { computed, nextTick, ref, watch } from 'vue'
+import BackToCases from '../../components/BackToCases.vue'
 
 const orders = ref([
   {
@@ -313,12 +314,7 @@ function formatItemsCount(count) {
 <template>
   <main class="orders-page">
     <div class="orders-page__container">
-      <RouterLink
-          class="orders-page__back-link"
-          :to="{ name: 'home' }"
-      >
-        ← К списку кейсов
-      </RouterLink>
+      <BackToCases />
 
       <header class="orders-page__header">
         <h1 class="orders-page__title">Заказы</h1>

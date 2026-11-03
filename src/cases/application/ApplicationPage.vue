@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, reactive, ref } from 'vue'
 import { IMaskComponent } from 'vue-imask'
+import BackToCases from '../../components/BackToCases.vue'
 
 const currentStep = ref(1)
 
@@ -163,9 +164,7 @@ function returnToContacts() {
 <template>
   <main class="application">
     <div class="application__container">
-      <RouterLink class="application__back-link" :to="{ name: 'home' }">
-        ← К списку кейсов
-      </RouterLink>
+      <BackToCases />
 
       <div class="application__layout">
         <div class="application__rail">
@@ -657,9 +656,6 @@ function returnToContacts() {
               <p class="application__lead">
                 Заявка заполнена для демонстрации. Данные никуда не отправлены.
               </p>
-              <RouterLink class="application__back-link" :to="{ name: 'home' }">
-                Вернуться к списку кейсов
-              </RouterLink>
             </div>
           </Transition>
         </section>

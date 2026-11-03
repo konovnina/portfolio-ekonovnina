@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, ref } from 'vue'
 import { materialLabels, products } from './products'
+import BackToCases from '../../components/BackToCases.vue'
 
 const cartItems = ref({})
 const cartMessage = ref('')
@@ -199,12 +200,7 @@ function addToCart(product) {
     <header class="catalog-header">
       <div class="catalog-container catalog-header__inner">
 
-        <RouterLink
-            class="catalog-header__back"
-            :to="{ name: 'home' }"
-        >
-          ← Все кейсы
-        </RouterLink>
+        <BackToCases />
 
         <p class="catalog-header__cart">
           Корзина <span>({{ cartCount }})</span>
@@ -549,14 +545,6 @@ function addToCart(product) {
   line-height: 1.1;
 }
 
-.catalog-header__back {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  color: var(--catalog-muted);
-  text-underline-offset: 4px;
-}
-
 .catalog-header__cart {
   margin: 0 0 0 auto;
   font-weight: 600;
@@ -718,7 +706,6 @@ function addToCart(product) {
   font-size: 14px;
 }
 
-.catalog-header__back:focus-visible,
 .product-card__button:focus-visible {
   outline: 3px solid var(--catalog-accent);
   outline-offset: 4px;
@@ -1002,10 +989,6 @@ function addToCart(product) {
 }
 
 @media (hover: hover) {
-  .catalog-header__back:hover {
-    color: var(--catalog-accent);
-  }
-
   .product-card__button:hover:not(:disabled) {
     background: var(--catalog-accent-hover);
   }
