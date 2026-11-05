@@ -50,6 +50,20 @@
             <span aria-hidden="true">↗</span>
           </RouterLink>
         </li>
+        <li>
+          <RouterLink
+              class="home__case-link"
+              :to="{ name: 'configurator' }"
+          >
+    <span>
+      <strong>Конфигуратор тарифа</strong>
+      <span class="home__case-description">
+        Выбор тарифа, дополнительные возможности и расчёт стоимости.
+      </span>
+    </span>
+            <span aria-hidden="true">↗</span>
+          </RouterLink>
+        </li>
       </ul>
     </div>
   </main>

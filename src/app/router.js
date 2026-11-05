@@ -24,6 +24,11 @@ export const router = createRouter({
             component: () => import('../cases/catalog/CatalogPage.vue'),
         },
         {
+            path: '/cases/configurator',
+            name: 'configurator',
+            component: () => import('../cases/configurator/ConfiguratorPage.vue'),
+        },
+        {
             path: '/:pathMatch(.*)*',
             redirect: '/',
         },
