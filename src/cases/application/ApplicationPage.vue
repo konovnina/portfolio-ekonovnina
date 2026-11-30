@@ -14,6 +14,7 @@ const contact = reactive({
 const errors = reactive({
   name: '',
   email: '',
+  phone: '',
 })
 
 const task = reactive({
@@ -174,20 +175,20 @@ function returnToContacts() {
           <nav class="steps" aria-label="Этапы заполнения заявки">
             <ol class="steps__list">
               <li
-                v-for="step in [
+                  v-for="step in [
                   { number: 1, label: 'О вас' },
                   { number: 2, label: 'Задача' },
                   { number: 3, label: 'Проверка' },
                 ]"
-                :key="step.number"
-                class="steps__item"
-                :class="{
+                  :key="step.number"
+                  class="steps__item"
+                  :class="{
                   'steps__item--current':
                     !submitted && currentStep === step.number,
                   'steps__item--completed':
                     submitted || currentStep > step.number,
                 }"
-                :aria-current="
+                  :aria-current="
                   !submitted && currentStep === step.number ? 'step' : undefined
                 "
               >
@@ -213,16 +214,17 @@ function returnToContacts() {
             </div>
           </aside>
         </div>
+
         <section class="application__main" aria-labelledby="page-title">
           <Transition
-            name="step-fade"
-            mode="out-in"
-            @after-enter="focusStepHeading"
+              name="step-fade"
+              mode="out-in"
+              @after-enter="focusStepHeading"
           >
             <div
-              v-if="currentStep === 1"
-              key="contacts"
-              class="application__step"
+                v-if="currentStep === 1"
+                key="contacts"
+                class="application__step"
             >
               <h1 id="page-title" tabindex="-1">Как с вами связаться?</h1>
               <p class="application__lead">
@@ -231,29 +233,29 @@ function returnToContacts() {
               </p>
 
               <form
-                class="contact-form"
-                novalidate
-                @submit.prevent="continueToTask"
+                  class="contact-form"
+                  novalidate
+                  @submit.prevent="continueToTask"
               >
                 <div class="field">
                   <label class="field__label" for="name">
                     Как к вам обращаться?
                     <span class="field__required" aria-label="обязательное поле"
-                      >*</span
+                    >*</span
                     >
                   </label>
                   <input
-                    id="name"
-                    v-model="contact.name"
-                    class="field__control"
-                    :class="{ 'field__control--invalid': errors.name }"
-                    type="text"
-                    name="name"
-                    autocomplete="name"
-                    required
-                    :aria-invalid="errors.name ? 'true' : undefined"
-                    :aria-describedby="errors.name ? 'name-error' : undefined"
-                    @input="errors.name = ''"
+                      id="name"
+                      v-model="contact.name"
+                      class="field__control"
+                      :class="{ 'field__control--invalid': errors.name }"
+                      type="text"
+                      name="name"
+                      autocomplete="name"
+                      required
+                      :aria-invalid="errors.name ? 'true' : undefined"
+                      :aria-describedby="errors.name ? 'name-error' : undefined"
+                      @input="errors.name = ''"
                   />
                   <p v-if="errors.name" id="name-error" class="field__error">
                     {{ errors.name }}
@@ -264,24 +266,24 @@ function returnToContacts() {
                   <label class="field__label" for="email">
                     Электронная почта
                     <span class="field__required" aria-label="обязательное поле"
-                      >*</span
+                    >*</span
                     >
                   </label>
                   <input
-                    id="email"
-                    v-model="contact.email"
-                    class="field__control"
-                    :class="{ 'field__control--invalid': errors.email }"
-                    type="email"
-                    name="email"
-                    autocomplete="email"
-                    inputmode="email"
-                    required
-                    :aria-invalid="errors.email ? 'true' : undefined"
-                    :aria-describedby="
-                      errors.email ? 'email-error' : 'email-hint'
+                      id="email"
+                      v-model="contact.email"
+                      class="field__control"
+                      :class="{ 'field__control--invalid': errors.email }"
+                      type="email"
+                      name="email"
+                      autocomplete="email"
+                      inputmode="email"
+                      required
+                      :aria-invalid="errors.email ? 'true' : undefined"
+                      :aria-describedby="
+                      errors.email ? 'email-hint email-error' : 'email-hint'
                     "
-                    @input="errors.email = ''"
+                      @input="errors.email = ''"
                   />
                   <p id="email-hint" class="field__hint">
                     Для демонстрации используйте вымышленный адрес.
@@ -295,22 +297,22 @@ function returnToContacts() {
                   <label class="field__label" for="phone"> Телефон </label>
 
                   <IMaskComponent
-                    id="phone"
-                    v-model:masked="contact.phone"
-                    class="field__control"
-                    :class="{ 'field__control--invalid': errors.phone }"
-                    mask="+{7} (000) 000-00-00"
-                    :lazy="true"
-                    type="tel"
-                    name="phone"
-                    autocomplete="tel"
-                    inputmode="tel"
-                    placeholder="+7 (999) 999-99-99"
-                    :aria-invalid="errors.phone ? 'true' : undefined"
-                    :aria-describedby="
+                      id="phone"
+                      v-model:masked="contact.phone"
+                      class="field__control"
+                      :class="{ 'field__control--invalid': errors.phone }"
+                      mask="+{7} (000) 000-00-00"
+                      :lazy="true"
+                      type="tel"
+                      name="phone"
+                      autocomplete="tel"
+                      inputmode="tel"
+                      placeholder="+7 (999) 999-99-99"
+                      :aria-invalid="errors.phone ? 'true' : undefined"
+                      :aria-describedby="
                       errors.phone ? 'phone-hint phone-error' : 'phone-hint'
                     "
-                    @accept="errors.phone = ''"
+                      @accept="errors.phone = ''"
                   />
 
                   <p id="phone-hint" class="field__hint">
@@ -340,9 +342,9 @@ function returnToContacts() {
             </div>
 
             <div
-              v-else-if="currentStep === 2"
-              key="task"
-              class="application__step"
+                v-else-if="currentStep === 2"
+                key="task"
+                class="application__step"
             >
               <h1 id="page-title" tabindex="-1">Расскажите о задаче</h1>
               <p class="application__lead">
@@ -350,89 +352,91 @@ function returnToContacts() {
               </p>
 
               <form
-                class="contact-form"
-                novalidate
-                @submit.prevent="continueToReview"
+                  class="contact-form"
+                  novalidate
+                  @submit.prevent="continueToReview"
               >
                 <fieldset
-                  class="choice-group"
-                  :aria-describedby="
+                    class="choice-group"
+                    :aria-describedby="
                     taskErrors.projectType ? 'project-type-error' : undefined
                   "
                 >
                   <legend class="field__label">
                     Тип проекта
                     <span class="field__required" aria-label="обязательное поле"
-                      >*</span
+                    >*</span
                     >
                   </legend>
 
                   <div class="project-types">
                     <label
-                      v-for="type in projectTypes"
-                      :key="type.value"
-                      class="project-type"
-                      :class="{
+                        v-for="type in projectTypes"
+                        :key="type.value"
+                        class="project-type"
+                        :class="{
                         'project-type--selected':
                           task.projectType === type.value,
                       }"
                     >
                       <input
-                        :id="`project-type-${type.value}`"
-                        v-model="task.projectType"
-                        type="radio"
-                        name="projectType"
-                        :value="type.value"
-                        :aria-invalid="
+                          :id="`project-type-${type.value}`"
+                          v-model="task.projectType"
+                          type="radio"
+                          name="projectType"
+                          required
+                          :value="type.value"
+                          :aria-invalid="
                           taskErrors.projectType ? 'true' : undefined
                         "
-                        @change="taskErrors.projectType = ''"
+                          @change="taskErrors.projectType = ''"
                       />
                       <span>{{ type.label }}</span>
                     </label>
                   </div>
 
                   <p
-                    v-if="taskErrors.projectType"
-                    id="project-type-error"
-                    class="field__error"
+                      v-if="taskErrors.projectType"
+                      id="project-type-error"
+                      class="field__error"
                   >
                     {{ taskErrors.projectType }}
                   </p>
                 </fieldset>
 
                 <fieldset
-                  class="choice-group"
-                  :aria-describedby="
+                    class="choice-group"
+                    :aria-describedby="
                     taskErrors.stage ? 'stage-error' : undefined
                   "
                 >
                   <legend class="field__label">
                     На какой стадии проект?
                     <span class="field__required" aria-label="обязательное поле"
-                      >*</span
+                    >*</span
                     >
                   </legend>
 
                   <div class="stage-options">
                     <label v-for="stage in stages" :key="stage.value">
                       <input
-                        :id="`stage-${stage.value}`"
-                        v-model="task.stage"
-                        type="radio"
-                        name="stage"
-                        :value="stage.value"
-                        :aria-invalid="taskErrors.stage ? 'true' : undefined"
-                        @change="taskErrors.stage = ''"
+                          :id="`stage-${stage.value}`"
+                          v-model="task.stage"
+                          type="radio"
+                          name="stage"
+                          required
+                          :value="stage.value"
+                          :aria-invalid="taskErrors.stage ? 'true' : undefined"
+                          @change="taskErrors.stage = ''"
                       />
                       <span>{{ stage.label }}</span>
                     </label>
                   </div>
 
                   <p
-                    v-if="taskErrors.stage"
-                    id="stage-error"
-                    class="field__error"
+                      v-if="taskErrors.stage"
+                      id="stage-error"
+                      class="field__error"
                   >
                     {{ taskErrors.stage }}
                   </p>
@@ -442,28 +446,29 @@ function returnToContacts() {
                   <label class="field__label" for="description">
                     Кратко опишите задачу
                     <span class="field__required" aria-label="обязательное поле"
-                      >*</span
+                    >*</span
                     >
                   </label>
                   <textarea
-                    id="description"
-                    v-model="task.description"
-                    class="field__control field__control--textarea"
-                    :class="{
+                      id="description"
+                      v-model="task.description"
+                      class="field__control field__control--textarea"
+                      :class="{
                       'field__control--invalid': taskErrors.description,
                     }"
-                    name="description"
-                    rows="5"
-                    :aria-invalid="taskErrors.description ? 'true' : undefined"
-                    :aria-describedby="
+                      name="description"
+                      required
+                      rows="5"
+                      :aria-invalid="taskErrors.description ? 'true' : undefined"
+                      :aria-describedby="
                       taskErrors.description ? 'description-error' : undefined
                     "
-                    @input="taskErrors.description = ''"
+                      @input="taskErrors.description = ''"
                   />
                   <p
-                    v-if="taskErrors.description"
-                    id="description-error"
-                    class="field__error"
+                      v-if="taskErrors.description"
+                      id="description-error"
+                      class="field__error"
                   >
                     {{ taskErrors.description }}
                   </p>
@@ -475,11 +480,11 @@ function returnToContacts() {
                       Когда планируете начать?
                     </label>
                     <input
-                      id="start-date"
-                      v-model="task.startDate"
-                      class="field__control"
-                      type="date"
-                      name="startDate"
+                        id="start-date"
+                        v-model="task.startDate"
+                        class="field__control"
+                        type="date"
+                        name="startDate"
                     />
                   </div>
 
@@ -487,36 +492,37 @@ function returnToContacts() {
                     <label class="field__label" for="budget">
                       Бюджет проекта
                       <span
-                        class="field__required"
-                        aria-label="обязательное поле"
-                        >*</span
+                          class="field__required"
+                          aria-label="обязательное поле"
+                      >*</span
                       >
                     </label>
                     <select
-                      id="budget"
-                      v-model="task.budget"
-                      class="field__control"
-                      :class="{ 'field__control--invalid': taskErrors.budget }"
-                      name="budget"
-                      :aria-invalid="taskErrors.budget ? 'true' : undefined"
-                      :aria-describedby="
+                        id="budget"
+                        v-model="task.budget"
+                        class="field__control"
+                        :class="{ 'field__control--invalid': taskErrors.budget }"
+                        name="budget"
+                        required
+                        :aria-invalid="taskErrors.budget ? 'true' : undefined"
+                        :aria-describedby="
                         taskErrors.budget ? 'budget-error' : undefined
                       "
-                      @change="taskErrors.budget = ''"
+                        @change="taskErrors.budget = ''"
                     >
                       <option value="" disabled>Выберите бюджет</option>
                       <option
-                        v-for="budget in budgets"
-                        :key="budget"
-                        :value="budget"
+                          v-for="budget in budgets"
+                          :key="budget"
+                          :value="budget"
                       >
                         {{ budget }}
                       </option>
                     </select>
                     <p
-                      v-if="taskErrors.budget"
-                      id="budget-error"
-                      class="field__error"
+                        v-if="taskErrors.budget"
+                        id="budget-error"
+                        class="field__error"
                     >
                       {{ taskErrors.budget }}
                     </p>
@@ -529,9 +535,9 @@ function returnToContacts() {
 
                 <div class="form-actions">
                   <button
-                    class="button button--secondary"
-                    type="button"
-                    @click="returnToContacts"
+                      class="button button--secondary"
+                      type="button"
+                      @click="returnToContacts"
                   >
                     Назад
                   </button>
@@ -551,16 +557,16 @@ function returnToContacts() {
 
               <div class="review">
                 <section
-                  class="review__section"
-                  aria-labelledby="review-contacts-title"
+                    class="review__section"
+                    aria-labelledby="review-contacts-title"
                 >
                   <div class="review__heading">
                     <h2 id="review-contacts-title">О вас</h2>
                     <button
-                      class="review__edit"
-                      type="button"
-                      aria-label="Изменить контактные данные"
-                      @click="editContacts"
+                        class="review__edit"
+                        type="button"
+                        aria-label="Изменить контактные данные"
+                        @click="editContacts"
                     >
                       Изменить
                     </button>
@@ -583,16 +589,16 @@ function returnToContacts() {
                 </section>
 
                 <section
-                  class="review__section"
-                  aria-labelledby="review-task-title"
+                    class="review__section"
+                    aria-labelledby="review-task-title"
                 >
                   <div class="review__heading">
                     <h2 id="review-task-title">О задаче</h2>
                     <button
-                      class="review__edit"
-                      type="button"
-                      aria-label="Изменить данные о задаче"
-                      @click="editTask"
+                        class="review__edit"
+                        type="button"
+                        aria-label="Изменить данные о задаче"
+                        @click="editTask"
                     >
                       Изменить
                     </button>
@@ -631,16 +637,16 @@ function returnToContacts() {
 
               <div class="form-actions">
                 <button
-                  class="button button--secondary"
-                  type="button"
-                  @click="returnToTask"
+                    class="button button--secondary"
+                    type="button"
+                    @click="returnToTask"
                 >
                   Назад
                 </button>
                 <button
-                  class="button button--primary"
-                  type="button"
-                  @click="submitDemo"
+                    class="button button--primary"
+                    type="button"
+                    @click="submitDemo"
                 >
                   Отправить заявку
                 </button>
@@ -648,9 +654,9 @@ function returnToContacts() {
             </div>
 
             <div
-              v-else
-              key="success"
-              class="application__step application__step--success"
+                v-else
+                key="success"
+                class="application__step application__step--success"
             >
               <h1 id="page-title" tabindex="-1">Демонстрация завершена</h1>
               <p class="application__lead">
@@ -665,7 +671,6 @@ function returnToContacts() {
 </template>
 
 <style scoped>
-/* Локальные токены и основа страницы */
 .application {
   --application-color-text: #203936;
   --application-color-muted: #536c67;
@@ -696,7 +701,7 @@ function returnToContacts() {
 
   min-height: 100vh;
   padding: var(--application-space-6) var(--application-space-5)
-    var(--application-space-7);
+  var(--application-space-7);
   background: var(--application-color-background);
   color: var(--application-color-text);
   font-family: Arial, sans-serif;
@@ -742,7 +747,6 @@ function returnToContacts() {
   box-shadow: var(--application-shadow);
 }
 
-/* Левая панель: этапы и постоянная информация о демо */
 .application__rail {
   min-width: 0;
   padding: var(--application-space-6);
@@ -840,7 +844,6 @@ function returnToContacts() {
   font-weight: 700;
 }
 
-/* Рабочая область */
 .application__main {
   min-width: 0;
   padding: var(--application-space-7);
@@ -865,7 +868,6 @@ function returnToContacts() {
   min-width: 0;
 }
 
-/* Поля и сообщения */
 .field,
 .choice-group {
   min-width: 0;
@@ -897,8 +899,8 @@ function returnToContacts() {
   background: var(--application-color-surface);
   color: var(--application-color-text);
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
+      border-color 160ms ease,
+      background-color 160ms ease;
 }
 
 .field__control::placeholder {
@@ -928,7 +930,6 @@ function returnToContacts() {
   font-size: var(--application-font-small);
 }
 
-/* Радиогруппы и компоновка второго шага */
 .choice-group {
   padding: 0;
   border: 0;
@@ -958,8 +959,14 @@ function returnToContacts() {
   font-size: var(--application-font-small);
   cursor: pointer;
   transition:
-    border-color 160ms ease,
-    background-color 160ms ease;
+      border-color 160ms ease,
+      background-color 160ms ease;
+}
+
+.project-type > span,
+.stage-options label > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .project-type--selected {
@@ -990,7 +997,6 @@ function returnToContacts() {
   accent-color: var(--application-color-accent);
 }
 
-/* Сводка: смысловые секции без отдельных карточек */
 .review {
   margin-bottom: var(--application-space-6);
 }
@@ -1061,7 +1067,6 @@ function returnToContacts() {
   white-space: pre-wrap;
 }
 
-/* Действия и завершение */
 .application__mobile-notice {
   display: none;
   margin: 0 0 var(--application-space-4);
@@ -1094,9 +1099,9 @@ function returnToContacts() {
   text-align: center;
   cursor: pointer;
   transition:
-    background-color 160ms ease,
-    border-color 160ms ease,
-    color 160ms ease;
+      background-color 160ms ease,
+      border-color 160ms ease,
+      color 160ms ease;
 }
 
 .button--primary {
@@ -1114,7 +1119,6 @@ function returnToContacts() {
   margin-bottom: 0;
 }
 
-/* Взаимодействие и состояния ошибок */
 @media (hover: hover) {
   .application__back-link:hover,
   .review__edit:hover {
@@ -1166,7 +1170,6 @@ function returnToContacts() {
   opacity: 0;
 }
 
-/* Пары полей и сводка при достаточной ширине */
 @media (min-width: 1000px) {
   .task-details {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1183,7 +1186,6 @@ function returnToContacts() {
   }
 }
 
-/* Одноколоночная форма: этапы сверху, справка после содержимого */
 @media (max-width: 799px) {
   .application {
     padding: var(--application-space-4);
@@ -1200,7 +1202,7 @@ function returnToContacts() {
   .application__rail-heading {
     margin: 0;
     padding: var(--application-space-5) var(--application-space-5)
-      var(--application-space-4);
+    var(--application-space-4);
     background: var(--application-color-rail);
   }
 

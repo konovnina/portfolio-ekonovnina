@@ -1,7 +1,26 @@
-import { createRouter, createWebHashHistory } from 'vue-router'
+import { createRouter, createWebHistory } from 'vue-router'
 
 export const router = createRouter({
-    history: createWebHashHistory(import.meta.env.BASE_URL),
+    history: createWebHistory(import.meta.env.BASE_URL),
+
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition
+        }
+
+        if (to.hash) {
+            return {
+                el: to.hash,
+                top: 24,
+                behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                    ? 'auto'
+                    : 'smooth',
+            }
+        }
+
+        return { top: 0 }
+    },
+
     routes: [
         {
             path: '/',
@@ -27,6 +46,11 @@ export const router = createRouter({
             path: '/cases/configurator',
             name: 'configurator',
             component: () => import('../cases/configurator/ConfiguratorPage.vue'),
+        },
+        {
+            path: '/cases/article',
+            name: 'article',
+            component: () => import('../cases/article/ArticlePage.vue'),
         },
         {
             path: '/:pathMatch(.*)*',
