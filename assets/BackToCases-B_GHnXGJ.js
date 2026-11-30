@@ -1,0 +1,1 @@
+import{F as e,O as t,d as n,f as r,g as i,n as a,t as o,w as s}from"./index-BiF_2Dmw.js";var c=a({__name:`BackToCases`,setup(a){return(a,c)=>(s(),r(e(o),{class:`back-to-cases`,to:{name:`home`}},{default:t(()=>[...c[0]||=[n(`span`,{"aria-hidden":`true`},`←`,-1),i(` Все кейсы `,-1)]]),_:1}))}},[[`__scopeId`,`data-v-06f7129e`]]);export{c as t};

@@ -1,1 +1,0 @@
-import{C as e,D as t,P as n,d as r,f as i,g as a,n as o,t as s}from"./index-t3AQylf2.js";var c=o({__name:`BackToCases`,setup(o){return(o,c)=>(e(),i(n(s),{class:`back-to-cases`,to:{name:`home`}},{default:t(()=>[...c[0]||=[r(`span`,{"aria-hidden":`true`},`←`,-1),a(` Все кейсы `,-1)]]),_:1}))}},[[`__scopeId`,`data-v-06f7129e`]]);export{c as t};
